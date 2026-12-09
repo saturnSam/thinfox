@@ -1,0 +1,54 @@
+/* thinfox: three rows - tabs / back, forward, address bar, extensions / bookmarks */
+
+/* Sizing, somewhere between Firefox's normal and compact density */
+:root {
+  --tab-min-height: 27px !important;  /* default is ~36 */
+  --tab-block-margin: 2px !important;
+  --toolbarbutton-outer-padding: 2px !important;
+  --toolbarbutton-inner-padding: 5px !important;
+  --urlbar-min-height: 26px !important;
+  --urlbar-container-height: 30px !important;
+}
+
+/* Sidebar strip and extra tab bar buttons */
+#sidebar-main,
+sidebar-main,
+#sidebar-launcher-splitter,
+#firefox-view-button,
+#alltabs-button {
+  display: none !important;
+}
+
+/* Nav bar: keep back, forward, address bar, downloads and extensions only.
+   Switched off in Customize mode so buttons can still be moved. */
+#main-window:not([customizing]) #nav-bar-customization-target > :not(#back-button, #forward-button, #urlbar-container, #downloads-button, [id$="-browser-action"]),
+#main-window:not([customizing]) #nav-bar-overflow-button {
+  display: none !important;
+}
+
+/* Extra space below so the gap under the address bar matches the gap under the tabs */
+#nav-bar {
+  padding-block: 1px 6px !important;
+}
+
+#navigator-toolbox {
+  border-bottom: none !important;
+}
+
+#urlbar-container {
+  flex: 1 !important;
+  max-width: none !important;
+  margin-inline: 4px !important;
+  padding-block: 0 !important;
+}
+
+/* Bookmarks bar */
+#PersonalToolbar {
+  padding-block: 1px !important;
+  min-height: 0 !important;
+}
+
+#PersonalToolbar .bookmark-item {
+  padding: 2px 6px !important;
+  margin-inline: 1px !important;
+}
